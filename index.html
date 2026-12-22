@@ -1383,7 +1383,10 @@ async function main() {
 // ─── MA150 경보 한 줄 (data/ma_alert.json, 표시 전용 — JJ_MA150_ALERT_SIMPLE) ──────────────
 // 맨 위 상태 줄(배지·코어·유포리아) 바로 아래에 「🔴 MA150 경보 켜짐」/「🟢 MA150 경보 꺼짐」, 데이터가 2일 넘게 낡으면 끝에 (잠정).
 // renderStatus 는 건드리지 않고, 상태 줄 렌더 뒤 첫 줄바꿈 다음에 끼워 넣는다. 파일이 없거나 깨지면 아무것도 안 넣는다.
+// 공개 페이지에서는 경보 줄을 숨긴다(오너 12-18·12-22, 짜장이 대장 #47). true = 종전 표시. 150일선 점선은 그대로 둔다.
+const SHOW_MA_ALERT = false;
 async function renderMaAlert() {
+  if (!SHOW_MA_ALERT) return;
   try {
     const a = await fetch("data/ma_alert.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
     if (!a || !a.state || !a.line) return;
